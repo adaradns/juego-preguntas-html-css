@@ -4,6 +4,7 @@ import QuizCard from "./components/QuizCard";
 import ProgressBar from "./components/ProgressBar";
 import Confetti from "react-confetti";
 import { useWindowSize } from "react-use";
+import { FaLightbulb, FaGraduationCap, FaGamepad, FaAward } from "react-icons/fa";
 
 export default function App() {
   const { finished, score, questions, reset, showTip, currentTip, currentSnippet } = useGame();
@@ -21,7 +22,6 @@ export default function App() {
   const totalPoints = questions.reduce((a, q) => a + (q.points ?? 0), 0);
   const percentage = Math.round((score / totalPoints) * 100);
   
-  // Mensajes motivacionales basados en el puntaje
   const getMotivationalMessage = () => {
     if (percentage >= 90) return "¡Excelente! Eres un maestro del HTML/CSS 🏆";
     if (percentage >= 70) return "¡Muy bien! Tu conocimiento es sólido 💪";
@@ -36,11 +36,11 @@ export default function App() {
       <header className="border-b bg-white shadow-sm sticky top-0 z-10">
         <div className="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center">
-            <div className="w-8 h-8 bg-blue-600 rounded-md flex items-center justify-center mr-2">
+            <div className="w-8 h-8 bg-pink-600 rounded-md flex items-center justify-center mr-2">
               <span className="text-white font-bold text-lg">{">_"}</span>
             </div>
-            <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              CodeQuest: HTML & CSS
+            <h1 className="text-xl font-bold bg-gradient-to-r from-pink-600 to-violet-600 bg-clip-text text-transparent">
+              A[prende] Jugando: HTML & CSS
             </h1>
           </div>
           <button 
@@ -62,7 +62,7 @@ export default function App() {
               <section className="bg-white rounded-lg p-4 border shadow-sm animate-fadeIn">
                 <div className="flex items-center mb-2">
                   <div className="w-5 h-5 bg-yellow-100 rounded-full flex items-center justify-center mr-2">
-                    <span className="text-yellow-600 text-sm">💡</span>
+                    <FaLightbulb className="text-yellow-600 text-sm" />
                   </div>
                   <h2 className="font-medium text-blue-800">Consejo del experto</h2>
                 </div>
@@ -78,10 +78,10 @@ export default function App() {
         ) : (
           <section className="text-center bg-white border rounded-xl p-10 shadow-lg animate-bounceIn">
             <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
-              <span className="text-3xl text-white">🎓</span>
+              <FaGraduationCap className="text-4xl text-white" />
             </div>
             <h2 className="text-2xl font-bold mb-2 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              ¡Misión Completada! 🎉
+              ¡Misión Completada! <FaAward className="inline-block text-yellow-500 ml-1" />
             </h2>
             <div className="my-4">
               <div className="text-lg font-semibold mb-1">Tu puntaje:</div>
@@ -101,16 +101,16 @@ export default function App() {
             </p>
             <button 
               onClick={reset} 
-              className="px-6 py-3 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium shadow-md hover:shadow-lg transition-all hover:scale-105 active:scale-95"
+              className="px-6 py-3 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 text-white font-medium shadow-md hover:shadow-lg transition-all hover:scale-105 active:scale-95 flex items-center gap-2 justify-center"
             >
-              🎮 Volver a jugar
+              <FaGamepad className="text-lg" /> Volver a jugar
             </button>
           </section>
         )}
       </main>
 
       <footer className="text-center text-xs text-gray-500 py-6">
-        Desarrollado con React + TypeScript + Tailwind • ¡Sigue aprendiendo! 💻
+        Desarrollado con React + TypeScript + Tailwind • Adara Denis
       </footer>
     </div>
   );

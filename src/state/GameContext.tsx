@@ -20,7 +20,6 @@ const initial: GameState = {
 
 const persisted: GameState = load<GameState>() ?? initial;
 
-// Reducer
 function reducer(state: GameState, action: Action): GameState {
   switch (action.type) {
     case "RESET":
@@ -72,7 +71,6 @@ function reducer(state: GameState, action: Action): GameState {
   }
 }
 
-// Contexto
 const Ctx = createContext<GameContextValue | null>(null);
 
 export const GameProvider: React.FC<React.PropsWithChildren> = ({ children }) => {

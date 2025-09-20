@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import type { MCQuestion } from "../state/types";
 import { useGame } from "../state/GameContext";
+import { FaCheck } from "react-icons/fa";
+import Feedback from "./Feedback";
 
 export default function MultipleChoice({ q }: { q: MCQuestion }) {
-  const { submitAnswer, next, questions, current } = useGame(); // Añadí current desde el contexto
+  const { submitAnswer, next, questions, current } = useGame();
   const [selected, setSelected] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [animating, setAnimating] = useState<string | null>(null);
@@ -12,12 +14,10 @@ export default function MultipleChoice({ q }: { q: MCQuestion }) {
   const onCheck = () => {
     if (selected === null) return;
     
-    // Animación de comprobación
     setAnimating(isCorrect ? 'correct' : 'incorrect');
     submitAnswer(q.id, isCorrect, selected);
     setChecked(true);
     
-    // Resetear animación después de un tiempo
     setTimeout(() => setAnimating(null), 1000);
   };
 
@@ -58,17 +58,19 @@ export default function MultipleChoice({ q }: { q: MCQuestion }) {
           <button 
             onClick={onCheck} 
             className="px-5 py-2.5 rounded-lg bg-blue-600 text-white font-medium disabled:opacity-50 
-                      shadow-md hover:shadow-lg transition-all hover:scale-105 active:scale-95"
+                      shadow-md hover:shadow-lg transition-all hover:scale-105 active:scale-95 flex items-center"
             disabled={selected === null}
           >
-            ✅ Comprobar respuesta
+            <FaCheck className="text-green-500 text-xl mr-2" /> 
+            <span>Comprobar respuesta</span>
           </button>
         </div>
       ) : (
         <div className={`space-y-3 p-4 rounded-xl border ${isCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'} animate-fadeIn`}>
-          <p className={`font-medium ${isCorrect ? "text-green-700" : "text-red-700"}`}>
-            {isCorrect ? "✅ ¡Correcto! +" + (q.points || 1) + " punto" + (q.points !== 1 ? 's' : '') : "❌ Incorrecto."}
-          </p>
+          <Feedback 
+            isCorrect={isCorrect}
+            q={q}
+          />
           {q.explanation && (
             <div className="text-sm text-gray-700 bg-white p-3 rounded-lg border">
               <span className="font-medium">Explicación: </span>
@@ -80,7 +82,7 @@ export default function MultipleChoice({ q }: { q: MCQuestion }) {
             className="px-5 py-2.5 rounded-lg bg-gray-800 text-white font-medium shadow-md hover:shadow-lg 
                       transition-all hover:scale-105 active:scale-95"
           >
-            {current < questions.length - 1 ? "Siguiente pregunta →" : "Ver resultados"} {/* Corregido aquí */}
+            {current < questions.length - 1 ? "Siguiente pregunta →" : "Ver resultados"}
           </button>
         </div>
       )}
